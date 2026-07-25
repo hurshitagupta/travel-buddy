@@ -21,6 +21,9 @@ extract_trip_info → (missing details? ask) → travel_preferences
                                     approved OR 2 revisions? → END
                                     not yet? → back to draft_itinerary
 ```
+## Travel Buddy Graph
+![Travel Buddy Graph](travel_buddy_graph.png)
+
 
 ## Tech stack
 Python, LangGraph, LangChain, structured outputs, OpenRouter LLM API
@@ -85,4 +88,6 @@ Places to visit:
 
 
 ## Demo
-[Link to screen recording]
+![Demo conversation](demo-screenshot1.png)
+![Demo conversation](demo-screenshot2.png)
+![Demo conversation](demo-screenshot3.png)
