@@ -77,12 +77,6 @@ def extract_trip_info(state: TravelState):
     """Pulls destination/days/budget/month out of the user's message, leaving
     any field the user didn't mention out of the returned dict entirely
     (so it doesn't overwrite an already-known value with None).
-
-    FIX: passes the assistant's previous question as context alongside the
-    new reply. Without this, a short answer like "5" in response to "how
-    many days?" has nothing to anchor it to a specific field — the
-    extractor can't tell whether "5" means days, budget, or nothing at
-    all — which is what caused repeated re-asking for the same field.
     """
     user_query = state["user_query"]
     previous_question = state.get("assistant_trip_msg", "")
@@ -354,11 +348,6 @@ def improve_itinerary(state: TravelState):
 
 def approve_itinerary(state: TravelState):
     """Routing function for the reflection loop.
-
-    FIX: the original version had no `return` statements here, so this
-    always produced None and the graph had nowhere valid to route to.
-    Also capped at 2 review cycles so the agent can't loop forever if the
-    reviewer keeps rejecting the draft.
     """
     if state["approved"]:
         return "END"
